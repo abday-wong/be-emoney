@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"time"
 
@@ -48,6 +49,7 @@ func (h *AuthHandler) VerifyToken(c *gin.Context) {
 	ctx := context.Background()
 	authClient, err := h.firebaseApp.Auth(ctx)
 	if err != nil {
+		log.Printf("Error: firebaseApp.Auth failed: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"success": false,
 			"message": "Firebase auth error",
@@ -230,6 +232,7 @@ func (h *AuthHandler) RegisterWithOTP(c *gin.Context) {
 	ctx := context.Background()
 	authClient, err := h.firebaseApp.Auth(ctx)
 	if err != nil {
+		log.Printf("Error: firebaseApp.Auth failed: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "Firebase auth error"})
 		return
 	}
